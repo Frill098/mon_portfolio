@@ -4,6 +4,9 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import Navigation from "@/components/layout/Navigation";
+import { ScrollControls } from "@/components/layout/ScrollControls";
+import { CommandPalette } from "@/components/layout/CommandPalette";
+import { CursorTrail } from "@/components/ui/CursorTrail";
 import { APP_CONFIG } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -87,6 +90,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           <Navigation />
           {children}
+          <ScrollControls />
+          <CommandPalette />
+          <CursorTrail />
         </ThemeProvider>
       </body>
     </html>

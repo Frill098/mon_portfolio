@@ -24,7 +24,7 @@ export const projects: Project[] = [
       "/projects/stockflow-categories.png",
       "/projects/stockflow-profil.png",
     ],
-    githubUrl: "https://github.com/Frill098/Projet_React-Nest_GestStock",
+    githubUrl: "https://github.com/Frill098/StockFlow",
     featured: true,
   },
   {

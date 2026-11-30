@@ -73,29 +73,16 @@ export default function Navigation() {
       return;
     }
 
-    const transitionClass = nextTheme === 'light' ? 'light-transition' : 'dark-transition';
-    document.documentElement.classList.add(transitionClass);
-
     const transition = (document as Document & {
-      startViewTransition: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> };
+      startViewTransition: (cb: () => void) => { ready: Promise<void> };
     }).startViewTransition(() => { setTheme(nextTheme); });
 
+    // Même animation dans les deux sens : le nouveau thème s'étend depuis le bouton
     transition.ready.then(() => {
-      if (nextTheme === 'light') {
-        document.documentElement.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
-          { duration: 500, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
-        );
-      } else {
-        document.documentElement.animate(
-          { clipPath: [`circle(${endRadius}px at ${x}px ${y}px)`, `circle(4px at ${x}px ${y}px)`] },
-          { duration: 500, easing: 'ease-in-out', fill: 'forwards', pseudoElement: '::view-transition-old(root)' }
-        );
-      }
-    });
-
-    transition.finished.then(() => {
-      document.documentElement.classList.remove(transitionClass);
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
+        { duration: 550, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
+      );
     });
   };
 

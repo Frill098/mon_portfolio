@@ -116,11 +116,8 @@ html {
   mix-blend-mode: normal;
 }
 
-.light-transition::view-transition-old(root) { z-index: 1; }
-.light-transition::view-transition-new(root) { z-index: 9999; }
-
-.dark-transition::view-transition-old(root)  { z-index: 9999; }
-.dark-transition::view-transition-new(root)  { z-index: 1; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 9999; }
 
 /* Empêcher le flash blanc pendant la transition */
 :root                        { background-color: #09090b; }
