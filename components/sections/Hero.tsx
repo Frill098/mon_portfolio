@@ -24,7 +24,7 @@ const SPRING = { ease: SPRING_EASE, duration: 0.7 };
 
 const CODE_LINES = [
   { indent: 0, plain: "const daga = {" },
-  { indent: 1, key: "role",     value: '"Tech Lead · Full Stack",' },
+  { indent: 1, key: "role",     value: '"Full Stack Junior",' },
   { indent: 1, key: "location", value: '"Abomey-Calavi, Bénin",' },
   { indent: 1, key: "stack",    value: '["Laravel", "React", "Next.js"],' },
   { indent: 1, key: "status",   value: '"🟢 Disponible",' },

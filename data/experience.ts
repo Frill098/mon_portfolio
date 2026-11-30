@@ -2,6 +2,17 @@ import { Experience } from '@/lib/types';
 
 export const experiences: Experience[] = [
   {
+    id: "stage-refuge-tic",
+    title: "Stage — Développeur web",
+    organization: "REFUGE TIC",
+    location: "Bénin",
+    startDate: "2026-09",
+    description: "Stage de 4 mois : développement d'une application web de gestion immobilière, de la conception jusqu'au déploiement, avec prise en charge de la sécurité et des tests.",
+    type: "internship",
+    skills: ["Développement web", "Sécurité", "Tests", "Déploiement"],
+    current: true,
+  },
+  {
     id: "freelance-2025",
     title: "Développeur Full Stack Junior",
     organization: "Freelance / Auto-entrepreneur",
@@ -33,22 +44,11 @@ export const experiences: Experience[] = [
     organization: "UATM GASA Formation",
     location: "Cotonou, Bénin",
     startDate: "2023-10",
+    endDate: "2025-07",
     description:
       "Formation en développement web, architecture logicielle, bases de données et gestion de projet Agile.",
     type: "education",
     skills: ["JavaScript", "React", "PHP", "MySQL", "Git"],
-    current: true,
-  },
-  {
-    id: "bac-2022",
-    title: "Baccalauréat Série D",
-    organization: "CSPB DAV-AMEN",
-    location: "Bénin",
-    startDate: "2021-10",
-    endDate: "2022-06",
-    description: "Baccalauréat scientifique, série D (Sciences de la vie et de la terre).",
-    type: "education",
-    skills: [],
     current: false,
   },
 ];

@@ -1,4 +1,4 @@
-export interface PersonalInfo {
+﻿export interface PersonalInfo {
   fullName: string;
   role: string;
   catchphrase: string;
@@ -33,7 +33,8 @@ export interface Project {
   description: string;
   technologies: string[];
   image: string;
-  githubUrl: string;
+  gallery?: string[];
+  githubUrl?: string;
   demoUrl?: string;
   featured: boolean;
 }

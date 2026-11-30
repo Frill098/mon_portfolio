@@ -3,8 +3,8 @@ import { ContactMethod } from '@/lib/types';
 export const contactInvitation = {
   title: "Travaillons ensemble",
   message:
-    "Tu as un projet web, une idée SaaS ou une équipe à renforcer ? Je suis disponible pour des missions freelance, des collaborations à distance ou des opportunités en CDI.",
-  callToAction: "Contacte-moi directement via l'une de ces plateformes :",
+    "Vous avez un projet web, une idée SaaS ou une équipe à renforcer ? Je suis disponible pour des missions freelance, des collaborations à distance ou des opportunités en CDI.",
+  callToAction: "Contactez-moi directement via l'une de ces plateformes :",
 };
 
 export const contactMethods: ContactMethod[] = [
@@ -22,11 +22,6 @@ export const contactMethods: ContactMethod[] = [
     type: 'linkedin',
     value: 'linkedin.com/in/déo-daga',
     url: 'https://www.linkedin.com/in/d%C3%A9o-daga-837266378/',
-  },
-  {
-    type: 'discord',
-    value: '@kiritox_05',
-    url: 'https://discord.com/users/kiritox_05',
   },
 ];
 

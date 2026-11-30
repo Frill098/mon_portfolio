@@ -18,7 +18,7 @@ export default function Footer() {
               DG<span className="text-violet-500">.</span>DAGA
             </p>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
-              © {year} {APP_CONFIG.site.author}. Tous droits réservés.
+              © {year} {APP_CONFIG.site.author} · Abomey-Calavi, Bénin. Tous droits réservés.
             </p>
           </div>
 
@@ -53,10 +53,7 @@ export default function Footer() {
 
         <Separator className="my-6" />
 
-        <p className="text-sm text-zinc-500 dark:text-zinc-400 text-center">
-          © {new Date().getFullYear()} Déo-Gratias DAGA — Tous droits réservés - Cotonou, Bénin
-        </p>
-        <p className="mt-2 text-xs text-center">
+        <p className="text-xs text-center">
           <Link
             href="/mentions-legales"
             className="text-zinc-500 dark:text-zinc-400 hover:text-violet-600 dark:hover:text-violet-400 underline underline-offset-2"

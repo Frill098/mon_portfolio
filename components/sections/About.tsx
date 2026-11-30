@@ -79,6 +79,7 @@ export default function About({ biography, stats, personalInfo }: AboutProps) {
                   fill
                   priority
                   className="object-cover"
+                  sizes="160px"
                 />
               </button>
 

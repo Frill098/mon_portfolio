@@ -4,8 +4,12 @@ export const APP_CONFIG: AppConfig = {
   site: {
     name: "Déo-Gratias DAGA — Portfolio",
     description:
-      "Portfolio de Déo-Gratias DAGA, Tech Lead & Développeur Full Stack spécialisé Laravel, React et Next.js. Basé au Bénin, disponible pour missions freelance.",
-    url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3001",
+      "Portfolio de Déo-Gratias DAGA, Développeur Full Stack Junior spécialisé Laravel, React et Next.js. Basé au Bénin, disponible pour missions freelance.",
+    url:
+      process.env.NEXT_PUBLIC_SITE_URL ??
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "http://localhost:3001"),
     author: "Déo-Gratias DAGA",
     email: "dagadeogratias@gmail.com",
     ogImage: "/images/og-image.jpg",
@@ -21,7 +25,6 @@ export const APP_CONFIG: AppConfig = {
   seo: {
     keywords: [
       "développeur full stack",
-      "Tech Lead",
       "Laravel",
       "React",
       "Next.js",

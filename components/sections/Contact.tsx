@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Send, CheckCircle, AlertCircle } from "lucide-react";
@@ -8,6 +9,11 @@ import { ContactMethod } from "@/lib/types";
 import { Button } from "@/components/ui/Button";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { SPRING_EASE } from "@/lib/constants";
+
+// Identifiants EmailJS publics par conception (exposés côté navigateur)
+const EMAILJS_SERVICE_ID  = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+const EMAILJS_PUBLIC_KEY  = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
 interface ContactProps {
   invitation: { title: string; message: string; callToAction: string };
@@ -95,12 +101,15 @@ export default function Contact({ invitation, contactMethods, formConfig }: Cont
     setIsSubmitting(true);
     setSubmitStatus("idle");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, _gotcha: "" }),
-      });
-      if (!res.ok) throw new Error();
+      if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+        throw new Error("Configuration EmailJS manquante");
+      }
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        { ...formData },
+        { publicKey: EMAILJS_PUBLIC_KEY }
+      );
       setSubmitStatus("success");
       setFormData({ name: "", email: "", subject: "", message: "" });
     } catch {

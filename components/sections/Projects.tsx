@@ -1,11 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Images } from "lucide-react";
 import { Project } from "@/lib/types";
 import { Badge } from "@/components/ui/Badge";
+import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { SPRING_EASE } from "@/lib/constants";
 
@@ -26,6 +28,7 @@ const item = {
 };
 
 export default function Projects({ projects }: ProjectsProps) {
+  const [openProject, setOpenProject] = useState<Project | null>(null);
   const sorted = [...projects]
     .sort((a, b) => Number(b.featured) - Number(a.featured))
     .slice(0, 6);
@@ -62,7 +65,12 @@ export default function Projects({ projects }: ProjectsProps) {
                 className="group flex flex-col rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden hover:border-violet-400/60 dark:hover:border-violet-500/40 transition-colors"
               >
                 {/* Image */}
-                <div className="relative h-44 overflow-hidden bg-zinc-100 dark:bg-zinc-800">
+                <button
+                  type="button"
+                  onClick={() => setOpenProject(project)}
+                  aria-label={`Voir les captures de ${project.title}`}
+                  className="relative h-44 w-full overflow-hidden bg-zinc-100 dark:bg-zinc-800 cursor-zoom-in focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-violet-500"
+                >
                   <Image
                     src={project.image}
                     alt={`Aperçu du projet ${project.title}`}
@@ -70,15 +78,19 @@ export default function Projects({ projects }: ProjectsProps) {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
-                  {/* Featured badge — rendered consistently on both server and client */}
+                  {/* À la une badge — rendered consistently on both server and client */}
                   {project.featured && (
                     <div className="absolute top-3 left-3">
                       <Badge variant="default" className="text-[10px] py-0 px-2">
-                        Featured
+                        À la une
                       </Badge>
                     </div>
                   )}
-                </div>
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-md bg-black/60 px-2 py-1 text-[10px] font-medium text-white">
+                    <Images className="w-3 h-3" aria-hidden="true" />
+                    {(project.gallery?.length ?? 1) > 1 ? `${project.gallery?.length} captures` : "Agrandir"}
+                  </span>
+                </button>
 
                 {/* Content */}
                 <div className="flex flex-col flex-1 p-5 gap-3">
@@ -104,6 +116,7 @@ export default function Projects({ projects }: ProjectsProps) {
 
                   {/* Links */}
                   <div className="flex gap-2 pt-1">
+                    {project.githubUrl && (
                     <Link
                       href={project.githubUrl}
                       target="_blank"
@@ -114,6 +127,7 @@ export default function Projects({ projects }: ProjectsProps) {
                       <SocialIcon platform="github" className="w-3.5 h-3.5" />
                       Code
                     </Link>
+                    )}
                     {project.demoUrl && (
                       <Link
                         href={project.demoUrl}
@@ -133,6 +147,13 @@ export default function Projects({ projects }: ProjectsProps) {
           </div>
         </motion.div>
       </div>
+
+      <ImageLightbox
+        title={openProject?.title ?? ""}
+        images={openProject ? (openProject.gallery ?? [openProject.image]) : []}
+        isOpen={openProject !== null}
+        onClose={() => setOpenProject(null)}
+      />
     </section>
   );
 }

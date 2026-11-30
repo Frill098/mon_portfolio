@@ -54,9 +54,9 @@ const sections = [
           ni revendues ni utilisées à des fins commerciales.
         </p>
         <p>
-          <strong>Sous-traitant :</strong> les messages sont transmis par email via le service Resend (
-          <a href="https://resend.com" target="_blank" rel="noopener noreferrer" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">
-            resend.com
+          <strong>Sous-traitant :</strong> les messages sont transmis par email via le service EmailJS (
+          <a href="https://www.emailjs.com" target="_blank" rel="noopener noreferrer" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">
+            emailjs.com
           </a>
           ).
         </p>
