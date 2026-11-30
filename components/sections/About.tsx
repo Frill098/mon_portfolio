@@ -6,6 +6,7 @@ import Image from "next/image";
 import { X } from "lucide-react";
 import { PersonalInfo, Statistic } from "@/lib/types";
 import { SPRING_EASE } from "@/lib/constants";
+import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 
 interface AboutProps {
   biography: string[];
@@ -90,9 +91,10 @@ export default function About({ biography, stats, personalInfo }: AboutProps) {
                     key={i}
                     className="flex flex-col items-center justify-center p-4 rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900"
                   >
-                    <span className="text-3xl font-bold text-violet-600 dark:text-violet-400">
-                      {stat.value}
-                    </span>
+                    <AnimatedCounter
+                      value={stat.value}
+                      className="text-3xl font-bold text-violet-600 dark:text-violet-400"
+                    />
                     <span className="text-xs text-zinc-500 dark:text-zinc-400 text-center mt-1 leading-tight">
                       {stat.label}
                     </span>
