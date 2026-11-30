@@ -107,7 +107,12 @@ export default function Contact({ invitation, contactMethods, formConfig }: Cont
       await emailjs.send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
-        { ...formData },
+        {
+          ...formData,
+          // Alias attendus par le modèle « Contact Us » d'EmailJS
+          title: formData.subject,
+          time: new Date().toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" }),
+        },
         { publicKey: EMAILJS_PUBLIC_KEY }
       );
       setSubmitStatus("success");
